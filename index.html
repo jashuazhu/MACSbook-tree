@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tree Structure Knowledge Map: From Fundamentals to Frontiers</title>
+  <link rel="stylesheet" href="styles.css" />
+    <!-- MathJax for LaTeX -->
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    /* Helpers that should play nicely with styles.css */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap: 1rem; align-items: start; }
+    figure { margin: 0; text-align: center; }
+    /* Normalize all figures: half of the container width and same max size */
+    figure img.normalized { width: 95%; max-width: 1240px; height: auto; aspect-ratio: auto; display: inline-block; }
+    figure figcaption { font-size: .9rem; opacity: .85; margin-top: .35rem; }
+    table.metrics { border-collapse: collapse; width: 100%; margin-top: .5rem; }
+    .metrics th, .metrics td { border-bottom: 1px solid var(--border, #e5e7eb); padding: .45rem .6rem; text-align: left; }
+    .codefold details { border: 1px solid var(--border, #e5e7eb); border-radius: 10px; padding: .6rem .8rem; background: var(--card, #fff); }
+    .codefold summary { cursor: pointer; font-weight: 600; }
+    pre { overflow: auto; margin: .5rem 0 0; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .9rem; }
+    .bookmark { display:inline-block; margin: 1.25rem 0 0; padding:.6rem 1rem; border-radius:10px; text-decoration:none; background: var(--primary, #111827); color:#fff; }
+    .bookmark:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <div class="content-grid">
+    <div class="content-grid layout--with-refs"> <!-- opt-in -->
+      <aside class="refs" aria-label="Historical References">
+        <h2>References</h2>
+        <p class="sub">Historical articles</p>
+        <ul class="ref-list" id="refList">
+          <li><a href="https://MATHCS-list.netlify.app" target="_blank" rel="noopener">Math & CS/ML</a></li>
+          <li><a href="https://EngProj-list.netlify.app" target="_blank" rel="noopener">Fun Engineering Projects</a></li>
+          <li><a href="https://Lifewisdom-list.netlify.app" target="_blank" rel="noopener">Life Wisdoms</a></li>
+        </ul>
+      </aside>
+
+  <main class="book-page">
+    <header class="book-header">
+      <p class="lead">Computer Science · Data Structures</p>
+      <h1 class="center-text">My CS notebook: Tree Structure Knowledge Map</h1>
+      <h1 class="center-text">From Fundamentals to Frontiers</h1>
+      <p class="center-text">By ZHU`s Group @JHU @ Groton School</p>
+    </header>
+
+    <section class="card">
+      <figure>
+        <img class="normalized" src="assets/image_EN.png" alt="Knowledge map of tree data structures" />
+        <figcaption>Fig. Knowledge map of tree data structures.</figcaption>
+      </figure>
+    </section>
+
+    <!-- I. Fundamentals -->
+    <section id="i-fundamentals" class="card">
+      <h2>I. Fundamental Tree Structures</h2>
+      <p>Trees are hierarchical data structures that organize and retrieve data efficiently, avoiding the linear O(n) scan cost of arrays and linked lists.</p>
+
+      <h3>1) General Tree (N-ary Tree)</h3>
+      <ul>
+        <li><strong>Definition:</strong> Each node may have an arbitrary number of children, e.g., a file system hierarchy.</li>
+        <li><strong>Core Features:</strong> Supports basic insert / delete / traverse. No strict ordering or balance; lookup depends on depth (worst-case O(n)).</li>
+      </ul>
+
+      <h3>2) Binary Tree (Prototype of Efficient Trees)</h3>
+      <ul>
+        <li><strong>Definition:</strong> Each node has at most two children (left and right).</li>
+        <li><strong>Key Subtypes:</strong>
+          <ul class="tight">
+            <li><em>Complete Binary Tree:</em> All levels full except possibly the last; last level filled left-to-right (heap backbone).</li>
+            <li><em>Full Binary Tree:</em> Every node has 0 or 2 children; all levels fully filled (special case of complete).</li>
+          </ul>
+        </li>
+        <li><strong>Traversals:</strong> Preorder, inorder, postorder, level-order.</li>
+        <li><strong>Note:</strong> Without ordering/balancing, query remains O(n).</li>
+      </ul>
+    </section>
+
+    <!-- II. Ordered & Efficient -->
+    <section id="ii-ordered" class="card">
+      <h2>II. Ordered &amp; Efficient Binary Trees</h2>
+      <p>Imposing the invariant <strong>Left &lt; Root &lt; Right</strong> yields logarithmic search, insertion, and deletion in balanced states.</p>
+
+      <h3>1) Binary Search Tree (BST)</h3>
+      <ul>
+        <li><strong>Definition:</strong> For every node, keys in the left subtree are smaller; right subtree keys are larger.</li>
+        <li><strong>Complexity:</strong> O(log n) when balanced; degrades to O(n) under adversarial or sorted insertions.</li>
+        <li><strong>Remedy:</strong> Introduce <em>balancing</em>.</li>
+      </ul>
+
+      <h3>2) Balanced BSTs</h3>
+      <p>Goal: keep height near log n so complexities stabilize at O(log n).</p>
+      <ul>
+        <li><strong>AVL Tree:</strong> Enforces |h<sub>L</sub>−h<sub>R</sub>| ≤ 1 via rotations (LL, RR, LR, RL). Very strict balance, more rotations on updates.</li>
+        <a class="bookmark" href="AVL_Redblack.html" title="AVL tree">More details on cp-algorithms.com, click here!</a>
+        <li><strong>Red-Black Tree:</strong> Color rules ensure approximate balance with fewer rotations; industry default (e.g., Java TreeMap, Linux scheduler).</li>
+        <a class="bookmark" href="AVL_Redblack.html" title="Red-black tree">More details on cp-algorithms.com, click here!</a>
+        <li><strong>Treap (Tree + Heap):</strong> Each node stores a heap priority; maintains BST by key and heap by priority. Expected O(log n) with simple code.</li>
+        <a class="bookmark" href="https://cp-algorithms.com/data_structures/treap.html#implicit-treaps" title="Treap tree">More details on cp-algorithms.com, click here!</a>
+        <li><strong>Splay Tree (Self-adjusting):</strong> Moves accessed keys near the root via splaying; exploits locality. Amortized O(log n), no explicit balance fields.</li>
+      </ul>
+      <details>
+        <summary>When to choose which balanced tree?</summary>
+        <div class="ex">
+AVL: read-heavy, strict latency on lookups.<br/>
+Red-Black: general systems usage with steady updates.<br/>
+Treap: randomized simplicity, order-statistics friendly.<br/>
+Splay: skewed workloads with temporal locality (caches, symbol tables).
+        </div>
+      </details>
+    </section>
+
+    <!-- III. Multiway -->
+    <section id="iii-multiway" class="card">
+      <h2>III. Multiway Search Trees</h2>
+      <p>For storage engines where disk I/O dominates, store multiple keys per node to reduce height and I/Os.</p>
+
+      <h3>1) B-Tree</h3>
+      <ul>
+        <li><strong>Definition:</strong> m-ary balanced tree; each node holds up to (m−1) sorted keys and m children; all leaves at same depth.</li>
+        <li><strong>Complexity:</strong> Search/insert/delete in O(log<sub>m</sub> n); depth remains small even for huge n.</li>
+      </ul>
+
+      <h3>2) B+ Tree</h3>
+      <ul>
+        <li><strong>Enhancements:</strong> Internal nodes store keys only; all records live in leaves; leaf nodes are linked sequentially.</li>
+        <li><strong>Benefits:</strong> Point lookup O(log<sub>m</sub> n); range query O(log<sub>m</sub> n + k) by scanning leaf links.</li>
+        <li><strong>Use:</strong> Dominant in DBMS and file systems (MySQL, PostgreSQL, NTFS).</li>
+      </ul>
+
+      <h3>3) B* / B# Variants</h3>
+      <ul>
+        <li><strong>B* Tree:</strong> Raises minimum node occupancy (&gt; 2/3) via sibling redistribution and split policies.</li>
+        <li><strong>B# Tree:</strong> Engineered for higher concurrency and buffered inserts in modern storage.</li>
+      </ul>
+    </section>
+
+    <!-- IV. Specialized -->
+    <section id="iv-functional" class="card">
+      <h2>IV. Specialized Functional Trees</h2>
+      <p>Purpose-built trees for interval statistics, prefix aggregation, and string algorithms—trading generality for O(log n) or O(L) task-specific operations.</p>
+
+      <h3>1) Segment Tree</h3>
+      <ul>
+        <li><strong>Definition:</strong> Recursively partitions an array into disjoint segments; internal nodes store merged results.</li>
+        <li><strong>Ops:</strong> Range query, point/range update in O(log n).</li>
+        <li><strong>Technique:</strong> <em>Lazy propagation</em> (push-down) defers updates to maintain complexity.</li>
+        <a class="bookmark" href="https://usaco.guide/gold/PURS?lang=cpp" title="segmeented tree">More details on USACO.guide, click here!</a>
+      </ul>
+
+      <h3>2) Binary Indexed Tree (Fenwick)</h3>
+      <ul>
+        <li><strong>Idea:</strong> Use lowbit arithmetic to store partial prefix sums.</li>
+        <li><strong>Ops:</strong> Prefix sum and point update in O(log n), O(n) space.</li>
+        <li><strong>Limits:</strong> Not suited for range max/min or arbitrary range updates without tricks.</li>
+        <a class="bookmark" href="https://usaco.guide/gold/PURS?lang=cpp" title="BIT tree">More details on USACO.guide, click here!</a>
+      </ul>
+
+      <h3>3) Trie (Prefix Tree)</h3>
+      <p>It solves string-related problems in O(n) or O(n log n) time, such as substring location, substring frequency counting, and longest common prefix (LCP) computation.
+These structures form the core of string matching in text editors and search engines.</p>
+      <ul>
+        <li><strong>Definition:</strong> Paths correspond to prefixes of keys (typically strings).</li>
+        <li><strong>Ops:</strong> Lookup/insert in O(L) where L is key length.</li>
+        <li><strong>Uses:</strong> Autocomplete, dictionaries, IP routing, compression.</li>
+        <a class="bookmark" href="https://usaco.guide/adv/string-search?lang=cpp" title="Trie tree">More details on USACO.guide, click here!</a>
+        
+      </ul>
+
+      <h3>4) Suffix Tree / Suffix Array</h3>
+      <ul>
+        <li><strong>Definition:</strong> Index all suffixes of a string; suffix array is the space-efficient alternative.</li>
+        <li><strong>Ops:</strong> Pattern matching, frequency counting, longest common prefix (LCP) in O(n) or O(n log n).</li>
+      </ul>
+    </section>
+
+    <!-- V. Frontiers -->
+    <section id="v-frontiers" class="card">
+      <h2>V. Advanced &amp; Frontier Research Directions</h2>
+
+      <h3>1) Rotation-Free / Join-Based Balancing</h3>
+      <p>To address the rotation overhead in Red-Black and AVL trees, a “rotation-free balanced tree” (an improved version of the Splay tree) has been proposed.
+It uses a stretch (splaying) operation to move frequently accessed nodes closer to the root, thereby improving cache hit rate.
+This approach is particularly suitable for locality-of-reference workloads such as hot-spot data queries.</p>
+
+      <h3>2) Distributed Trees</h3>
+      <p>In distributed systems, B+ trees and segment trees are partitioned into multiple subtrees distributed across different nodes.
+By leveraging consistent hashing and distributed locks, the system achieves globally efficient querying, effectively addressing massive-scale (petabyte-level) distributed indexing challenges — for example, in HBase Region indexing.</p>
+      <ul>
+        <li>Partition subtrees across nodes via <em>consistent hashing</em>.</li>
+        <li>Coordinate updates with <em>distributed locks</em> or consensus (Paxos/Raft).</li>
+        <li>Examples: Bigtable/HBase region indexing; TiKV’s B+-like LSM indices.</li>
+      </ul>
+
+      <h3>3) Concurrent &amp; Persistent Trees</h3>
+      <ul>
+        <li><strong>Lock-free/Lock-based concurrency:</strong> CAS-driven BSTs, CTries.</li>
+        <li><strong>Persistent (immutable) trees:</strong> Efficient versioning (functional languages, MVCC stores).</li>
+      </ul>
+
+      <h3>4) Quantum-Inspired Trees (Theoretical)</h3>
+      <p>Proposed quantum BSTs leverage superposition to target ~O(√log n) expected search (Wow!); currently at theory/prototyping stage.</p>
+    </section>
+
+
+    <footer class="site-footer">
+      <p>© 2025 Tree Structures Knowledge Map</p>
+    </footer>
+  </main>
+  </div>
+  </div>
+</body>
+</html>
